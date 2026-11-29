@@ -12,9 +12,10 @@ class Curso(models.Model):
 
 class Aluno(models.Model):
     nome = models.CharField(max_length=100)
+    sobrenome = models.CharField(max_length=100)
     email = models.EmailField()
     data_nascimento = models.DateField()
     cursos = models.ManyToManyField(Curso)
 
     def __str__(self):
-        return self.nome
+        return self.nome + " " + self.sobrenome
